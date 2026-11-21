@@ -20,20 +20,17 @@ Binding doctrine is GitHub issue #1; onboarding is issue #2.
   work and update the owning task issue with physical FSV evidence before
   closing it. Tracked markdown does not grow: replace text, and put status in
   the owning issue, not in `docs/`.
-- Objective (2026-10-19): the minimum connected continuous-learning foundation
-  in `docs/END_GOAL.md`. Parallel identity loops are intrinsic model state,
-  sharing the fixed Jesus standard (#10); world beliefs remain correctable.
+- Objective (2026-11-07, #30): one checkable claim: grounded answers or refusals
+  beat a matched token model on checkable tasks. Identity loops (#10), audio/vision,
+  continual learning (#28) and new corpora are deferred until that win exists.
 - MNLM compute runs only on `aiwonder` (operator, 2026-10-20); the workstation
   is for other systems. Keep code/SSH on `C:\code\MNLM`, local archives on
   `D:\MNLMData`; never launch local MNLM training, inference or batch jobs.
   aiwonder: Ubuntu 26.04, RTX 5090 32 GB, Ryzen 9 9950X, 121 GB RAM; SSH host, user and key from `AIWONDER_HOST`/`AIWONDER_USER`/`AIWONDER_KEY`. Code: `/home/croyse/mnlm`;
   data: `/zfs/{hot,archive}/mnlm`. Use `scripts/aiwonder.sh`; see `docs/AIWONDER.md`.
-- aiwonder is dedicated to MNLM (operator direction 2026-10-15: "fully free up
-  all resources on aiwonder and maximally use them all on this project"); the
-  kernelweights scheduler was stopped and disabled (#4). Use all 32 threads,
-  121 GB and the whole GPU. Before any GPU job still run
-  `nvidia-smi` and record what is resident; a reappearing `kw-*` container is
-  a relaunch to stop, not a tenant to respect. Never write into `~/calyx`,
+- aiwonder is dedicated to MNLM (operator, 2026-10-15; #4): use all 32 threads,
+  121 GB and the whole GPU. Before any GPU job run `nvidia-smi` and record what
+  is resident; a reappearing `kw-*` container is a relaunch to stop. Never write into `~/calyx`,
   Poly's trees or any ZFS dataset we did not create; Leapable's backup and
   health timers stay untouched unless the operator says otherwise. One MNLM
   GPU job per host at a time; a job holds a lease file, not a hope.
@@ -60,8 +57,16 @@ Binding doctrine is GitHub issue #1; onboarding is issue #2.
   modality needs at least five admitted native embedders; five is the floor,
   never the ceiling. Captions/transcripts cannot replace native sight/hearing
   or count as independent evidence of their source. Text can report an event
-  without establishing that it happened. Hand-built features and per-entity
-  lookups are not senses. The MNLM is trained from scratch on constellations.
+  without establishing that it happened. A sense (operator, 2026-11-11) is any
+  frozen, hash-pinned instrument that turns an atom's bytes or its attested
+  associations into a typed reading, of any Calyx family: dense, learned-sparse,
+  lexical, late-interaction, entity, asymmetric, structural, association-graph
+  (reference panel: Leapable Law `legal-v1`, Calyx-Dev `docs/lawsearch/06_legal_panel.md`).
+  How it was built never disqualifies it; the contract below decides. Parameters
+  keyed by the answer are memory, not a sense; temporal sidecars do not count
+  toward the floor. Search is the model's memory, not a baseline beside it:
+  per-sense indexes, rank fusion, late-interaction rerank, kernel-first routing
+  and association walks. The MNLM is trained from scratch on constellations.
   Atoms retain attested sentence/pair/paragraph/page containment; media keep
   native clocks, cutoffs and episode lineage. Order never invents synchronization. The
   typed per-instrument readings form the atom's constellation. The model takes
@@ -78,8 +83,10 @@ Binding doctrine is GitHub issue #1; onboarding is issue #2.
   differentiation contract, which is not negotiable. The contract decides
   redundancy; the medium does not, so two text embedders are two senses if
   they measure differently. A lens is admitted only when it adds at least 0.05
-  bits about a grounded anchor conditional on the panel, correlates at or below
-  0.6 with every admitted lens, and is frozen and hash-pinned. A meaning is
+  bits about a high-entropy grounded anchor (identity) conditional on the panel,
+  has NMI <= 0.6 with every admitted lens, and is frozen and hash-pinned; a gate
+  blind to its controls says UNDERPOWERED. A model uses a sense only if blinding
+  it hurts the task (leave-one-sense-out). A meaning is
   asserted only when at least five admitted lenses are present for that atom.
   Anchors evaluate instruments, and data trains them; a lens that re-runs the
   anchor's oracle or reads the label's siblings is not a sense. Thresholds are
